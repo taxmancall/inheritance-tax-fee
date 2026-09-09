@@ -52,6 +52,8 @@ select{padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;font-si
   #quoteSheet td.r{text-align:right;}
   #quoteSheet .qtotal td{font-size:16px;font-weight:800;color:var(--navy);border-top:2px solid var(--navy);border-bottom:none;}
   #quoteSheet .qnote{font-size:10.5px;color:#5a6472;line-height:1.8;margin-top:14px;}
+  #quoteSheet table, #quoteSheet .qnote, #quoteSheet .qblock{page-break-inside:avoid;}
+  #quoteSheet tr{page-break-inside:avoid;}
   #quoteSheet .qpage2{page-break-before:always;padding-top:2mm;}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
 }
@@ -281,7 +283,7 @@ function printQuote(){
 
   // 수행 업무 범위 (2단)
   var scope = ["상속재산 조회·목록 작성 (안심상속·금감원 조회 안내)","피상속인 10년 계좌 거래내역 분석","재산 평가 — 평가방법 전략 검토 (기준시가·유사매매·감정평가)","사전증여재산 합산 · 증여세액공제 반영","공과금·장례비·채무 증빙 검토·차감","상속공제 검토 — 배우자공제 분할 설계 · 1·2차 상속 시뮬레이션","상속재산분할협의 세무 자문 (분할안별 세액 비교)","신고서·부속서류 작성 및 홈택스 전자신고","납부 설계 — 분납·연부연납·물납 신청","조사 대비 소명자료 작성·첨부","신고 후 서면 소명자료 대응 (2회 이내)","상속 취득세 신고 검토 · 등기 법무사 연계"];
-  html += '<div style="margin-top:14px;"><b style="font-size:12px;color:#2E7D4F;">본 견적에 포함되는 수행 업무</b>' +
+  html += '<div class="qblock" style="margin-top:14px;"><b style="font-size:12px;color:#2E7D4F;">본 견적에 포함되는 수행 업무</b>' +
     '<table style="margin-top:6px;"><tr>' +
     '<td style="width:50%;border-bottom:none;padding:2px 8px 2px 0;vertical-align:top;font-size:10.5px;line-height:1.8;">' + scope.slice(0,6).map(function(s){return "· "+s;}).join("<br>") + '</td>' +
     '<td style="width:50%;border-bottom:none;padding:2px 0;vertical-align:top;font-size:10.5px;line-height:1.8;">' + scope.slice(6).map(function(s){return "· "+s;}).join("<br>") + '</td>' +
@@ -318,7 +320,7 @@ function printQuote(){
     '<tr><td>100억원 이상</td><td>1,550만원 + 초과분 별도 협의</td><td class="r">협의</td><td class="r">협의</td></tr>' +
     '</table>';
 
-  html += '<div style="margin-top:14px;"><b style="font-size:12px;color:#2E7D4F;">가산 항목</b>' +
+  html += '<div class="qblock" style="margin-top:14px;"><b style="font-size:12px;color:#2E7D4F;">가산 항목</b>' +
     '<table style="margin-top:6px;"><tr><th>항목</th><th style="text-align:right;">가산 기준</th></tr>' +
     '<tr><td>비상장주식 평가</td><td class="r">종목당 +150만원</td></tr>' +
     '<tr><td>부동산 다건</td><td class="r">5건 초과분 건당 +20만원</td></tr>' +
@@ -328,7 +330,7 @@ function printQuote(){
     '<tr><td>가업·영농상속공제 적용</td><td class="r">+300만원 (요건 검토·사후관리 설계 포함)</td></tr>' +
     '</table></div>';
 
-  html += '<div style="margin-top:14px;"><b style="font-size:12px;color:#2E7D4F;">세무조사 대응 보수 (별도 계약)</b>' +
+  html += '<div class="qblock" style="margin-top:14px;"><b style="font-size:12px;color:#2E7D4F;">세무조사 대응 보수 (별도 계약)</b>' +
     '<table style="margin-top:6px;"><tr><th>구분</th><th style="text-align:right;">착수보수</th><th style="text-align:right;">성공보수</th></tr>' +
     '<tr><td>관할 세무서 조사</td><td class="r">300만원</td><td class="r">쟁점 감액분의 15%</td></tr>' +
     '<tr><td>지방국세청 조사국 조사</td><td class="r">500만원~ (협의)</td><td class="r">감액분의 15~20%</td></tr>' +
