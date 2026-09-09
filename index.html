@@ -226,7 +226,8 @@ function printQuote(){
 
   // 항목 재계산 (calc와 동일 로직, 견적서용 수집)
   var rows = [], base = baseFee(a);
-  if (base === null){ base = 1550; rows.push(["상속세 신고 기본보수 (총재산 " + a + "억원 — 100억 초과 협의 기준선)", base]); }
+  var over100 = false;
+  if (base === null){ base = 1550; over100 = true; rows.push(["상속세 신고 기본보수 (총재산 " + a + "억원 — 100억 초과 협의 기준선)", base]); }
   else rows.push(["상속세 신고 기본보수 (총재산 " + a + "억원)", base]);
   var st = parseInt(document.getElementById("stock").value)||0;
   if (st>0) rows.push(["비상장주식 평가 (" + st + "종목)", st*150]);
