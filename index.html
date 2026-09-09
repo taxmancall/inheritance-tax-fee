@@ -52,6 +52,7 @@ select{padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;font-si
   #quoteSheet td.r{text-align:right;}
   #quoteSheet .qtotal td{font-size:16px;font-weight:800;color:var(--navy);border-top:2px solid var(--navy);border-bottom:none;}
   #quoteSheet .qnote{font-size:10.5px;color:#5a6472;line-height:1.8;margin-top:14px;}
+  #quoteSheet .qpage2{page-break-before:always;padding-top:2mm;}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
 }
 </style>
@@ -299,6 +300,47 @@ function printQuote(){
     '· 실지조사(세무조사) 통지 시 조사 대응은 별도 계약으로 진행되며, 성공보수 기준은 당초 고지 예상액 대비 감액분입니다.<br>' +
     '· 감정평가 수수료, 등기 비용(법무사), 소송 비용(변호사)은 본 견적에 포함되지 않으며 각 전문가에게 직접 지급됩니다.<br>' +
     '· 재산 내역 확인 과정에서 견적 항목이 달라질 수 있으며, 확정 보수는 위임계약서 기준입니다.</div>';
+
+  // 2페이지 — 보수 기준표 (참고 첨부)
+  html += '<div class="qpage2">' +
+    '<div class="qhead" style="border-bottom:2.5px solid var(--navy);padding-bottom:10px;margin-bottom:14px;">' +
+    '<div><h1 style="font-size:18px;">상속세 신고 보수 기준표 (참고 첨부)</h1>' +
+    '<div style="margin-top:4px;font-size:11px;color:#5a6472;">원제우세무사사무소 · 2026. 9. 채택 · 모든 금액은 부가세 별도 기준이며, 부가세 포함 금액을 함께 표기합니다</div></div></div>';
+
+  html += '<table><tr><th>총상속재산가액</th><th>보수 산식</th><th style="text-align:right;">부가세 별도</th><th style="text-align:right;">부가세 포함</th></tr>' +
+    '<tr><td>3억원 이하</td><td>정액</td><td class="r">150만원</td><td class="r">165만원</td></tr>' +
+    '<tr><td>5억원 이하</td><td>정액</td><td class="r">200만원</td><td class="r">220만원</td></tr>' +
+    '<tr><td>10억원 이하</td><td>정액</td><td class="r">250만원</td><td class="r">275만원</td></tr>' +
+    '<tr><td>10억 초과 ~ 20억 미만</td><td>250만원 + 10억 초과분 × 0.3%</td><td class="r">20억 → 550만원</td><td class="r">605만원</td></tr>' +
+    '<tr><td>20억 ~ 30억 미만</td><td>550만원 + 20억 초과분 × 0.2%</td><td class="r">30억 → 750만원</td><td class="r">825만원</td></tr>' +
+    '<tr><td>30억 ~ 50억 미만</td><td>750만원 + 30억 초과분 × 0.15%</td><td class="r">50억 → 1,050만원</td><td class="r">1,155만원</td></tr>' +
+    '<tr><td>50억 ~ 100억 미만</td><td>1,050만원 + 50억 초과분 × 0.1%</td><td class="r">100억 → 1,550만원</td><td class="r">1,705만원</td></tr>' +
+    '<tr><td>100억원 이상</td><td>1,550만원 + 초과분 별도 협의</td><td class="r">협의</td><td class="r">협의</td></tr>' +
+    '</table>';
+
+  html += '<div style="margin-top:14px;"><b style="font-size:12px;color:#2E7D4F;">가산 항목</b>' +
+    '<table style="margin-top:6px;"><tr><th>항목</th><th style="text-align:right;">가산 기준</th></tr>' +
+    '<tr><td>비상장주식 평가</td><td class="r">종목당 +150만원</td></tr>' +
+    '<tr><td>부동산 다건</td><td class="r">5건 초과분 건당 +20만원</td></tr>' +
+    '<tr><td>사전증여재산 정리</td><td class="r">건당 +30만원</td></tr>' +
+    '<tr><td>해외재산 · 비거주자 판정</td><td class="r">기본보수+정액가산 합계의 +30~50%</td></tr>' +
+    '<tr><td>신고기한 2개월 미만 착수</td><td class="r">+30%</td></tr>' +
+    '<tr><td>가업·영농상속공제 적용</td><td class="r">+300만원 (요건 검토·사후관리 설계 포함)</td></tr>' +
+    '</table></div>';
+
+  html += '<div style="margin-top:14px;"><b style="font-size:12px;color:#2E7D4F;">세무조사 대응 보수 (별도 계약)</b>' +
+    '<table style="margin-top:6px;"><tr><th>구분</th><th style="text-align:right;">착수보수</th><th style="text-align:right;">성공보수</th></tr>' +
+    '<tr><td>관할 세무서 조사</td><td class="r">300만원</td><td class="r">쟁점 감액분의 15%</td></tr>' +
+    '<tr><td>지방국세청 조사국 조사</td><td class="r">500만원~ (협의)</td><td class="r">감액분의 15~20%</td></tr>' +
+    '<tr><td>타 사무소 신고 건의 조사 수임</td><td class="r">위 기준 +30%</td><td class="r">동일</td></tr>' +
+    '<tr><td>불복 (이의신청·심사·심판청구)</td><td class="r">300~500만원</td><td class="r">인용세액의 20%</td></tr>' +
+    '</table></div>';
+
+  html += '<div class="qnote" style="margin-top:14px;">· 세액이 나오지 않는 공제 이하 신고에도 위 기본 보수표를 동일하게 적용합니다 — 보수는 세액이 아니라 업무량 기준이며, 무세액 신고는 감정평가 취득가액 기록(향후 양도소득세 절세)과 무신고 결정 리스크 차단의 실익이 있습니다.<br>' +
+    '· 성공보수의 기준은 \'당초 고지 예상액 대비 감액분\'으로 위임계약서에 정의합니다.<br>' +
+    '· 재산 내역 확인 과정에서 견적 항목이 달라질 수 있으며, 확정 보수는 위임계약서를 기준으로 합니다.</div>';
+
+  html += '</div>'; // /qpage2
 
   document.getElementById("quoteSheet").innerHTML = html;
   window.print();
