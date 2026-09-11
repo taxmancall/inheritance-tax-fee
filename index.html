@@ -133,6 +133,34 @@ select{padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;font-si
 </div>
 
 <script>
+// 쪽번호: 강제 나눔 구간(.pgseg)별 높이를 측정해 "n / 전체"를 배치
+function addPageNums(sheetId, usable){
+  var sheet = document.getElementById(sheetId);
+  var prev = sheet.getAttribute("style") || "";
+  sheet.style.cssText = "display:block;position:absolute;left:-9999px;top:0;width:210mm;";
+  sheet.querySelectorAll(".pgnum").forEach(function(d){ d.remove(); });
+  var segs = sheet.querySelectorAll(".pgseg");
+  var counts = [], total = 0;
+  segs.forEach(function(sg){
+    var n = Math.max(1, Math.ceil(sg.offsetHeight / usable));
+    counts.push(n); total += n;
+  });
+  var p = 0;
+  segs.forEach(function(sg, i){
+    sg.style.position = "relative";
+    for (var k = 0; k < counts[i]; k++){
+      p++;
+      var d = document.createElement("div");
+      d.className = "pgnum";
+      d.style.cssText = "position:absolute;right:2mm;font-size:9px;color:#8a97a5;top:" +
+        (Math.min((k+1)*usable, sg.offsetHeight) - 16) + "px;";
+      d.textContent = p + " / " + total;
+      sg.appendChild(d);
+    }
+  });
+  sheet.setAttribute("style", prev);
+}
+
 function baseFee(x){ // x: 억원 → 만원
   if (x <= 0) return 0;
   if (x <= 3) return 150;
@@ -247,7 +275,7 @@ function printQuote(){
   var low = sum*(1+lowPct), high = sum*(1+highPct);
   var isRange = Math.round(low) !== Math.round(high);
 
-  var html = '<div class="qhead"><div><h1>상속세 신고 보수 견적서</h1>' +
+  var html = '<div class="pgseg">' + '<div class="qhead"><div><h1>상속세 신고 보수 견적서</h1>' +
     '<div style="margin-top:6px;font-size:12px;">' + (cname ? "고객명: <b>" + cname + "</b> &nbsp;·&nbsp; " : "") + '견적일: ' + dstr + ' &nbsp;·&nbsp; 유효기간: 견적일부터 30일</div></div>' +
     '<div class="qoffice"><b style="font-size:13px;color:#2E7D4F;">원제우세무사사무소</b><br>경기도 부천시 소향로 135, 3층<br>전화 032-321-4521 · 팩스 02-6280-4521<br>taxmancall@gmail.com · 카카오톡 taxmancall</div></div>';
 
@@ -304,7 +332,7 @@ function printQuote(){
     '· 재산 내역 확인 과정에서 견적 항목이 달라질 수 있으며, 확정 보수는 위임계약서 기준입니다.</div>';
 
   // 2페이지 — 보수 기준표 (참고 첨부)
-  html += '<div class="qpage2">' +
+  html += '</div><div class="pgseg qpage2">' +
     '<div class="qhead" style="border-bottom:2.5px solid var(--navy);padding-bottom:10px;margin-bottom:14px;">' +
     '<div><h1 style="font-size:18px;">상속세 신고 보수 기준표 (참고 첨부)</h1>' +
     '<div style="margin-top:4px;font-size:11px;color:#5a6472;">원제우세무사사무소 · 2026. 9. 채택 · 모든 금액은 부가세 별도 기준이며, 부가세 포함 금액을 함께 표기합니다</div></div></div>';
@@ -345,6 +373,7 @@ function printQuote(){
   html += '</div>'; // /qpage2
 
   document.getElementById("quoteSheet").innerHTML = html;
+  addPageNums("quoteSheet", 1000);
   window.print();
 }
 </script>
